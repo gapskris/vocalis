@@ -1,0 +1,21 @@
+name: CI/CD Canary
+on:
+  push:
+    branches: [main]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t bff:canary ./services/bff
+      - name: Run tests
+        run: echo "(add test step here)"
+  deploy:
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Canary deploy (kubectl)
+        run: |
+          echo "kubectl set image deployment/bff bff=bff:canary -n canary"

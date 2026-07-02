@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --background: 220 33% 4%;
+  --foreground: 210 40% 98%;
+  --card: 220 33% 6%;
+  --card-foreground: 210 40% 98%;
+  --popover: 220 33% 4%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 217 32% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 32% 17%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217 32% 17%;
+  --input: 217 32% 17%;
+  --ring: 224 76% 48%;
+  --radius: 0.75rem;
+
+  /* Custom Obsidian Tokens */
+  --obsidian-deep: #050608;
+  --neon-cobalt: #3b82f6;
+  --electric-violet: #8b5cf6;
+}
+
+body {
+  background: var(--obsidian-deep);
+  color: hsl(var(--foreground));
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.glass-obsidian {
+  background: rgba(10, 11, 15, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glow-cobalt {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+
+.glow-violet {
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}

@@ -1,0 +1,319 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`MetricsGrid matches snapshot in classic mode 1`] = `
+<div>
+  <div
+    class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 w-full"
+  >
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] text-white"
+      >
+        <div
+          class="absolute top-0 left-0 w-1 h-full/2 top-1/2 -translate-y-1/2 rounded-r-full opacity-50"
+          style="background-color: rgb(16, 185, 129);"
+        />
+        <p
+          class="text-label-caps mb-2 text-slate-400 pl-3"
+        >
+          Deflection Rate
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-white pl-3"
+        >
+          78.5%
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500 pl-3"
+        >
+          vs Human Support
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] text-white"
+      >
+        <div
+          class="absolute top-0 left-0 w-1 h-full/2 top-1/2 -translate-y-1/2 rounded-r-full opacity-50"
+          style="background-color: rgb(59, 130, 246);"
+        />
+        <p
+          class="text-label-caps mb-2 text-slate-400 pl-3"
+        >
+          Est. Savings
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-white pl-3"
+        >
+          $15,000
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500 pl-3"
+        >
+          $5.25 per query
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] text-white"
+      >
+        <div
+          class="absolute top-0 left-0 w-1 h-full/2 top-1/2 -translate-y-1/2 rounded-r-full opacity-50"
+          style="background-color: rgb(139, 92, 246);"
+        />
+        <p
+          class="text-label-caps mb-2 text-slate-400 pl-3"
+        >
+          Sentiment
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-white pl-3"
+        >
+          4.2/5.0
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500 pl-3"
+        >
+          Average Rating
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] text-white"
+      >
+        <div
+          class="absolute top-0 left-0 w-1 h-full/2 top-1/2 -translate-y-1/2 rounded-r-full opacity-50"
+          style="background-color: rgb(99, 102, 241);"
+        />
+        <p
+          class="text-label-caps mb-2 text-slate-400 pl-3"
+        >
+          Total Bots
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-white pl-3"
+        >
+          3
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500 pl-3"
+        >
+          Platform-wide
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] text-white"
+      >
+        <div
+          class="absolute top-0 left-0 w-1 h-full/2 top-1/2 -translate-y-1/2 rounded-r-full opacity-50"
+          style="background-color: rgb(245, 158, 11);"
+        />
+        <p
+          class="text-label-caps mb-2 text-slate-400 pl-3"
+        >
+          Total Queries
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-white pl-3"
+        >
+          1200
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500 pl-3"
+        >
+          Lifetime Volume
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] text-white"
+      >
+        <div
+          class="absolute top-0 left-0 w-1 h-full/2 top-1/2 -translate-y-1/2 rounded-r-full opacity-50"
+          style="background-color: rgb(236, 72, 153);"
+        />
+        <p
+          class="text-label-caps mb-2 text-slate-400 pl-3"
+        >
+          Documents
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-white pl-3"
+        >
+          22
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500 pl-3"
+        >
+          Knowledge Base
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`MetricsGrid matches snapshot in modern mode 1`] = `
+<div>
+  <div
+    class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 w-full"
+  >
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] bg-[#ECF3FE] text-slate-900 border-blue-100/30"
+      >
+        <p
+          class="text-label-caps mb-2 text-blue-600/70"
+        >
+          Deflection Rate
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-slate-900"
+        >
+          78.5%
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500"
+        >
+          vs Human Support
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] bg-[#ECF3FE] text-slate-900 border-blue-100/30"
+      >
+        <p
+          class="text-label-caps mb-2 text-blue-600/70"
+        >
+          Est. Savings
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-slate-900"
+        >
+          $15,000
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500"
+        >
+          $5.25 per query
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] bg-[#ECF3FE] text-slate-900 border-blue-100/30"
+      >
+        <p
+          class="text-label-caps mb-2 text-blue-600/70"
+        >
+          Sentiment
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-slate-900"
+        >
+          4.2/5.0
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500"
+        >
+          Average Rating
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] bg-[#ECF3FE] text-slate-900 border-blue-100/30"
+      >
+        <p
+          class="text-label-caps mb-2 text-blue-600/70"
+        >
+          Total Bots
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-slate-900"
+        >
+          3
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500"
+        >
+          Platform-wide
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] bg-[#ECF3FE] text-slate-900 border-blue-100/30"
+      >
+        <p
+          class="text-label-caps mb-2 text-blue-600/70"
+        >
+          Total Queries
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-slate-900"
+        >
+          1200
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500"
+        >
+          Lifetime Volume
+        </p>
+      </div>
+    </div>
+    <div
+      class="relative inline-block w-full"
+    >
+      <div
+        class="p-5 card-container flex flex-col justify-between group relative overflow-hidden h-full hover:translate-y-[-2px] bg-[#ECF3FE] text-slate-900 border-blue-100/30"
+      >
+        <p
+          class="text-label-caps mb-2 text-blue-600/70"
+        >
+          Documents
+        </p>
+        <p
+          class="text-header-main group-hover:scale-105 transition-transform origin-left text-slate-900"
+        >
+          22
+        </p>
+        <p
+          class="text-label-caps opacity-60 mt-1.5 text-slate-500"
+        >
+          Knowledge Base
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;

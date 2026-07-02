@@ -1,0 +1,15 @@
+{
+  "name": "vocalis-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "generate:sdk": "openapi-typescript-codegen --input ../services/bff/openapi.json --output apps/admin-console/src/lib/api --client axios"
+  },
+  "devDependencies": {
+    "@types/formidable": "^3.4.6",
+    "openapi-typescript-codegen": "^0.25.0"
+  },
+  "dependencies": {
+    "formidable": "^3.5.4"
+  }
+}

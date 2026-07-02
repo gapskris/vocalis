@@ -1,0 +1,12 @@
+[
+  {
+    "name": "001_initial_schema",
+    "applied": true,
+    "applied_at": "2026-01-14T10:08:12.394054"
+  },
+  {
+    "name": "002_add_super_admin_role",
+    "applied": true,
+    "applied_at": "2026-01-14T10:08:12.405466"
+  }
+]

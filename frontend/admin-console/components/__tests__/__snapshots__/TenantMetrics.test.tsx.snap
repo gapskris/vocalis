@@ -1,0 +1,895 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TenantMetrics matches snapshot in classic mode 1`] = `
+<div>
+  <div
+    class="card-container p-6"
+  >
+    <h3
+      class="text-header-sub mb-8 flex items-center gap-3"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-building2 lucide-building-2 text-blue-500"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M10 12h4"
+        />
+        <path
+          d="M10 8h4"
+        />
+        <path
+          d="M14 21v-3a2 2 0 0 0-4 0v3"
+        />
+        <path
+          d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"
+        />
+        <path
+          d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"
+        />
+      </svg>
+      Tenant Usage Intelligence
+    </h3>
+    <div
+      class="space-y-6"
+    >
+      <div
+        class="overflow-x-auto rounded-xl border border-white/5"
+      >
+        <table
+          class="w-full border-collapse"
+        >
+          <thead>
+            <tr
+              class="bg-slate-950/50"
+            >
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                Tenant
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-users inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                  />
+                  <path
+                    d="M16 3.128a4 4 0 0 1 0 7.744"
+                  />
+                  <path
+                    d="M22 21v-2a4 4 0 0 0-3-3.87"
+                  />
+                  <circle
+                    cx="9"
+                    cy="7"
+                    r="4"
+                  />
+                </svg>
+                 Users
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-bot inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 8V4H8"
+                  />
+                  <rect
+                    height="12"
+                    rx="2"
+                    width="16"
+                    x="4"
+                    y="8"
+                  />
+                  <path
+                    d="M2 14h2"
+                  />
+                  <path
+                    d="M20 14h2"
+                  />
+                  <path
+                    d="M15 13v2"
+                  />
+                  <path
+                    d="M9 13v2"
+                  />
+                </svg>
+                 Bots
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-message-square inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
+                  />
+                </svg>
+                 Convs
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-dollar-sign inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <line
+                    x1="12"
+                    x2="12"
+                    y1="2"
+                    y2="22"
+                  />
+                  <path
+                    d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                  />
+                </svg>
+                 Daily Quota
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-calendar inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 2v4"
+                  />
+                  <path
+                    d="M16 2v4"
+                  />
+                  <rect
+                    height="18"
+                    rx="2"
+                    width="18"
+                    x="3"
+                    y="4"
+                  />
+                  <path
+                    d="M3 10h18"
+                  />
+                </svg>
+                 Created
+              </th>
+            </tr>
+          </thead>
+          <tbody
+            class="divide-y divide-white/5"
+          >
+            <tr
+              class="transition-colors hover:bg-white/[0.02]"
+            >
+              <td
+                class="px-5 py-4"
+              >
+                <div
+                  class="font-black text-sm text-white"
+                >
+                  Acme Corp
+                </div>
+                <div
+                  class="text-[10px] text-blue-500 uppercase font-bold tracking-widest mt-1"
+                >
+                  ID: 
+                  1
+                </div>
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-400"
+              >
+                5
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-400"
+              >
+                2
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-400"
+              >
+                150
+              </td>
+              <td
+                class="px-5 py-4"
+              >
+                <div
+                  class="flex items-center gap-2"
+                >
+                  <span
+                    class="text-slate-500 text-xs"
+                  >
+                    $
+                  </span>
+                  <input
+                    class="w-24 rounded-lg py-1 px-2.5 text-xs font-bold transition-all outline-none border
+                              bg-slate-950/50 border-white/10 focus:border-blue-500/50 text-white"
+                    type="number"
+                    value="100"
+                  />
+                </div>
+              </td>
+              <td
+                class="px-5 py-4 text-xs text-slate-500"
+              >
+                1/1/2024
+              </td>
+            </tr>
+            <tr
+              class="transition-colors hover:bg-white/[0.02]"
+            >
+              <td
+                class="px-5 py-4"
+              >
+                <div
+                  class="font-black text-sm text-white"
+                >
+                  Globex
+                </div>
+                <div
+                  class="text-[10px] text-blue-500 uppercase font-bold tracking-widest mt-1"
+                >
+                  ID: 
+                  2
+                </div>
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-400"
+              >
+                3
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-400"
+              >
+                1
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-400"
+              >
+                45
+              </td>
+              <td
+                class="px-5 py-4"
+              >
+                <div
+                  class="flex items-center gap-2"
+                >
+                  <span
+                    class="text-slate-500 text-xs"
+                  >
+                    $
+                  </span>
+                  <input
+                    class="w-24 rounded-lg py-1 px-2.5 text-xs font-bold transition-all outline-none border
+                              bg-slate-950/50 border-white/10 focus:border-blue-500/50 text-white"
+                    type="number"
+                    value=""
+                  />
+                </div>
+              </td>
+              <td
+                class="px-5 py-4 text-xs text-slate-500"
+              >
+                15/1/2024
+              </td>
+            </tr>
+            <tr
+              class="bg-blue-600/5"
+            >
+              <td
+                class="px-5 py-4 text-sm font-black text-blue-200"
+              >
+                NETWORK TOTAL
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-black text-blue-200"
+              >
+                8
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-black text-blue-200"
+              >
+                3
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-black text-blue-200"
+              >
+                195
+              </td>
+              <td
+                colspan="2"
+              />
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div
+        class="p-4 rounded-xl flex items-center gap-4 bg-slate-950/50 text-slate-400 border border-transparent"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-calculator text-blue-500"
+          fill="none"
+          height="20"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect
+            height="20"
+            rx="2"
+            width="16"
+            x="4"
+            y="2"
+          />
+          <line
+            x1="8"
+            x2="16"
+            y1="6"
+            y2="6"
+          />
+          <line
+            x1="16"
+            x2="16"
+            y1="14"
+            y2="18"
+          />
+          <path
+            d="M16 10h.01"
+          />
+          <path
+            d="M12 10h.01"
+          />
+          <path
+            d="M8 10h.01"
+          />
+          <path
+            d="M12 14h.01"
+          />
+          <path
+            d="M8 14h.01"
+          />
+          <path
+            d="M12 18h.01"
+          />
+          <path
+            d="M8 18h.01"
+          />
+        </svg>
+        <p
+          class="text-xs font-bold leading-relaxed"
+        >
+          <span
+            class="uppercase tracking-widest text-[10px] block opacity-70"
+          >
+            Infrastructure Summary
+          </span>
+          2
+           tenants with 
+          8
+           users, 
+          3
+           active bots, and 
+          195
+           platform-wide conversations.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`TenantMetrics matches snapshot in modern mode 1`] = `
+<div>
+  <div
+    class="card-container p-6"
+  >
+    <h3
+      class="text-header-sub mb-8 flex items-center gap-3"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-building2 lucide-building-2 text-blue-500"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M10 12h4"
+        />
+        <path
+          d="M10 8h4"
+        />
+        <path
+          d="M14 21v-3a2 2 0 0 0-4 0v3"
+        />
+        <path
+          d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"
+        />
+        <path
+          d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"
+        />
+      </svg>
+      Tenant Usage Intelligence
+    </h3>
+    <div
+      class="space-y-6"
+    >
+      <div
+        class="overflow-x-auto rounded-xl border border-slate-100 shadow-sm"
+      >
+        <table
+          class="w-full border-collapse"
+        >
+          <thead>
+            <tr
+              class="bg-slate-50"
+            >
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                Tenant
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-users inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                  />
+                  <path
+                    d="M16 3.128a4 4 0 0 1 0 7.744"
+                  />
+                  <path
+                    d="M22 21v-2a4 4 0 0 0-3-3.87"
+                  />
+                  <circle
+                    cx="9"
+                    cy="7"
+                    r="4"
+                  />
+                </svg>
+                 Users
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-bot inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 8V4H8"
+                  />
+                  <rect
+                    height="12"
+                    rx="2"
+                    width="16"
+                    x="4"
+                    y="8"
+                  />
+                  <path
+                    d="M2 14h2"
+                  />
+                  <path
+                    d="M20 14h2"
+                  />
+                  <path
+                    d="M15 13v2"
+                  />
+                  <path
+                    d="M9 13v2"
+                  />
+                </svg>
+                 Bots
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-message-square inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
+                  />
+                </svg>
+                 Convs
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-dollar-sign inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <line
+                    x1="12"
+                    x2="12"
+                    y1="2"
+                    y2="22"
+                  />
+                  <path
+                    d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                  />
+                </svg>
+                 Daily Quota
+              </th>
+              <th
+                class="px-5 py-4 text-left text-label-caps text-slate-500"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-calendar inline mr-1"
+                  fill="none"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 2v4"
+                  />
+                  <path
+                    d="M16 2v4"
+                  />
+                  <rect
+                    height="18"
+                    rx="2"
+                    width="18"
+                    x="3"
+                    y="4"
+                  />
+                  <path
+                    d="M3 10h18"
+                  />
+                </svg>
+                 Created
+              </th>
+            </tr>
+          </thead>
+          <tbody
+            class="divide-y divide-slate-50"
+          >
+            <tr
+              class="transition-colors hover:bg-slate-50/50"
+            >
+              <td
+                class="px-5 py-4"
+              >
+                <div
+                  class="font-black text-sm text-slate-900"
+                >
+                  Acme Corp
+                </div>
+                <div
+                  class="text-[10px] text-blue-500 uppercase font-bold tracking-widest mt-1"
+                >
+                  ID: 
+                  1
+                </div>
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-600"
+              >
+                5
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-600"
+              >
+                2
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-600"
+              >
+                150
+              </td>
+              <td
+                class="px-5 py-4"
+              >
+                <div
+                  class="flex items-center gap-2"
+                >
+                  <span
+                    class="text-slate-500 text-xs"
+                  >
+                    $
+                  </span>
+                  <input
+                    class="w-24 rounded-lg py-1 px-2.5 text-xs font-bold transition-all outline-none border
+                              bg-slate-100 focus:bg-white border-slate-200 focus:border-blue-500 text-slate-900"
+                    type="number"
+                    value="100"
+                  />
+                </div>
+              </td>
+              <td
+                class="px-5 py-4 text-xs text-slate-500"
+              >
+                1/1/2024
+              </td>
+            </tr>
+            <tr
+              class="transition-colors hover:bg-slate-50/50"
+            >
+              <td
+                class="px-5 py-4"
+              >
+                <div
+                  class="font-black text-sm text-slate-900"
+                >
+                  Globex
+                </div>
+                <div
+                  class="text-[10px] text-blue-500 uppercase font-bold tracking-widest mt-1"
+                >
+                  ID: 
+                  2
+                </div>
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-600"
+              >
+                3
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-600"
+              >
+                1
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-bold text-slate-600"
+              >
+                45
+              </td>
+              <td
+                class="px-5 py-4"
+              >
+                <div
+                  class="flex items-center gap-2"
+                >
+                  <span
+                    class="text-slate-500 text-xs"
+                  >
+                    $
+                  </span>
+                  <input
+                    class="w-24 rounded-lg py-1 px-2.5 text-xs font-bold transition-all outline-none border
+                              bg-slate-100 focus:bg-white border-slate-200 focus:border-blue-500 text-slate-900"
+                    type="number"
+                    value=""
+                  />
+                </div>
+              </td>
+              <td
+                class="px-5 py-4 text-xs text-slate-500"
+              >
+                15/1/2024
+              </td>
+            </tr>
+            <tr
+              class="bg-blue-50/50"
+            >
+              <td
+                class="px-5 py-4 text-sm font-black text-blue-900"
+              >
+                NETWORK TOTAL
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-black text-blue-900"
+              >
+                8
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-black text-blue-900"
+              >
+                3
+              </td>
+              <td
+                class="px-5 py-4 text-sm font-black text-blue-900"
+              >
+                195
+              </td>
+              <td
+                colspan="2"
+              />
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div
+        class="p-4 rounded-xl flex items-center gap-4 bg-slate-100/50 text-slate-600 border border-transparent"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-calculator text-blue-500"
+          fill="none"
+          height="20"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect
+            height="20"
+            rx="2"
+            width="16"
+            x="4"
+            y="2"
+          />
+          <line
+            x1="8"
+            x2="16"
+            y1="6"
+            y2="6"
+          />
+          <line
+            x1="16"
+            x2="16"
+            y1="14"
+            y2="18"
+          />
+          <path
+            d="M16 10h.01"
+          />
+          <path
+            d="M12 10h.01"
+          />
+          <path
+            d="M8 10h.01"
+          />
+          <path
+            d="M12 14h.01"
+          />
+          <path
+            d="M8 14h.01"
+          />
+          <path
+            d="M12 18h.01"
+          />
+          <path
+            d="M8 18h.01"
+          />
+        </svg>
+        <p
+          class="text-xs font-bold leading-relaxed"
+        >
+          <span
+            class="uppercase tracking-widest text-[10px] block opacity-70"
+          >
+            Infrastructure Summary
+          </span>
+          2
+           tenants with 
+          8
+           users, 
+          3
+           active bots, and 
+          195
+           platform-wide conversations.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;

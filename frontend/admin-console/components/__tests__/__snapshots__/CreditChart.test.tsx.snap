@@ -1,0 +1,146 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CreditChart matches snapshot in loading state 1`] = `
+<div>
+  <div
+    class="card-container p-6"
+  >
+    <div
+      class="flex items-center justify-between mb-6"
+    >
+      <div>
+        <h3
+          class="text-lg font-bold text-white"
+        >
+          Cost Attribution by Bot
+        </h3>
+        <p
+          class="text-xs mt-1 text-slate-400"
+        >
+          Total Workspace Value: 
+          <span
+            class="font-bold text-blue-500"
+          >
+            $
+            0.00
+          </span>
+        </p>
+      </div>
+      <span
+        class="text-[10px] font-bold bg-blue-500/10 text-blue-400 px-2 py-1 rounded-md border border-blue-500/20 uppercase tracking-wider"
+      >
+        Live
+      </span>
+    </div>
+    <div
+      class="h-[256px] flex items-center justify-center"
+    >
+      <div
+        class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CreditChart matches snapshot with data in classic mode 1`] = `
+<div>
+  <div
+    class="card-container p-6"
+  >
+    <div
+      class="flex items-center justify-between mb-6"
+    >
+      <div>
+        <h3
+          class="text-lg font-bold text-white"
+        >
+          Cost Attribution by Bot
+        </h3>
+        <p
+          class="text-xs mt-1 text-slate-400"
+        >
+          Total Workspace Value: 
+          <span
+            class="font-bold text-blue-500"
+          >
+            $
+            21.70
+          </span>
+          <span
+            class="ml-2 text-slate-500"
+          >
+            across 
+            2
+             bot
+            s
+          </span>
+        </p>
+      </div>
+      <span
+        class="text-[10px] font-bold bg-blue-500/10 text-blue-400 px-2 py-1 rounded-md border border-blue-500/20 uppercase tracking-wider"
+      >
+        Live
+      </span>
+    </div>
+    <div
+      class="h-[256px]"
+    >
+      <div
+        data-testid="responsive-container"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CreditChart matches snapshot with data in modern mode 1`] = `
+<div>
+  <div
+    class="card-container p-6"
+  >
+    <div
+      class="flex items-center justify-between mb-6"
+    >
+      <div>
+        <h3
+          class="text-lg font-bold text-slate-900"
+        >
+          Cost Attribution by Bot
+        </h3>
+        <p
+          class="text-xs mt-1 text-slate-500"
+        >
+          Total Workspace Value: 
+          <span
+            class="font-bold text-blue-500"
+          >
+            $
+            21.70
+          </span>
+          <span
+            class="ml-2 text-slate-500"
+          >
+            across 
+            2
+             bot
+            s
+          </span>
+        </p>
+      </div>
+      <span
+        class="text-[10px] font-bold bg-blue-500/10 text-blue-400 px-2 py-1 rounded-md border border-blue-500/20 uppercase tracking-wider"
+      >
+        Live
+      </span>
+    </div>
+    <div
+      class="h-[256px]"
+    >
+      <div
+        data-testid="responsive-container"
+      />
+    </div>
+  </div>
+</div>
+`;

@@ -1,0 +1,209 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SentimentTrendChart matches snapshot in empty state 1`] = `
+<div>
+  <div
+    class="rounded-lg text-card-foreground shadow-sm col-span-4 h-[300px] flex items-center justify-center bg-white/5 border-white/10 border-dashed border-2"
+  >
+    <p
+      class="text-slate-500 italic text-sm"
+    >
+      No sentiment data available for this period.
+    </p>
+  </div>
+</div>
+`;
+
+exports[`SentimentTrendChart matches snapshot in loading state 1`] = `
+<div>
+  <div
+    class="card-container col-span-4 h-[300px] flex items-center justify-center p-6"
+  >
+    <div
+      class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"
+    />
+  </div>
+</div>
+`;
+
+exports[`SentimentTrendChart matches snapshot with data in classic mode 1`] = `
+<div>
+  <div
+    class="rounded-lg border shadow-sm bg-white/5 border-white/10 text-white overflow-hidden group"
+  >
+    <div
+      class="flex flex-col space-y-1.5 p-6 pb-2"
+    >
+      <div
+        class="tracking-tight text-xl font-bold"
+      >
+        Sentiment Over Time
+      </div>
+      <div
+        class="text-sm text-slate-400"
+      >
+        Daily volume of Satisfied, Neutral, and Frustrated conversations.
+      </div>
+    </div>
+    <div
+      class="p-6 pt-0 h-[300px]"
+    >
+      <div
+        data-testid="responsive-container"
+      >
+        <div
+          data-testid="area-chart"
+        >
+          <defs>
+            <lineargradient
+              id="colorSatisfied"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+            >
+              <stop
+                offset="5%"
+                stop-color="#10b981"
+                stop-opacity="0.3"
+              />
+              <stop
+                offset="95%"
+                stop-color="#10b981"
+                stop-opacity="0"
+              />
+            </lineargradient>
+            <lineargradient
+              id="colorNeutral"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+            >
+              <stop
+                offset="5%"
+                stop-color="#64748b"
+                stop-opacity="0.3"
+              />
+              <stop
+                offset="95%"
+                stop-color="#64748b"
+                stop-opacity="0"
+              />
+            </lineargradient>
+            <lineargradient
+              id="colorFrustrated"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+            >
+              <stop
+                offset="5%"
+                stop-color="#ef4444"
+                stop-opacity="0.3"
+              />
+              <stop
+                offset="95%"
+                stop-color="#ef4444"
+                stop-opacity="0"
+              />
+            </lineargradient>
+          </defs>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`SentimentTrendChart matches snapshot with data in modern mode 1`] = `
+<div>
+  <div
+    class="rounded-lg border bg-white border-slate-200 text-slate-900 shadow-sm overflow-hidden group"
+  >
+    <div
+      class="flex flex-col space-y-1.5 p-6 pb-2"
+    >
+      <div
+        class="tracking-tight text-xl font-bold"
+      >
+        Sentiment Over Time
+      </div>
+      <div
+        class="text-sm text-slate-500"
+      >
+        Daily volume of Satisfied, Neutral, and Frustrated conversations.
+      </div>
+    </div>
+    <div
+      class="p-6 pt-0 h-[300px]"
+    >
+      <div
+        data-testid="responsive-container"
+      >
+        <div
+          data-testid="area-chart"
+        >
+          <defs>
+            <lineargradient
+              id="colorSatisfied"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+            >
+              <stop
+                offset="5%"
+                stop-color="#10b981"
+                stop-opacity="0.3"
+              />
+              <stop
+                offset="95%"
+                stop-color="#10b981"
+                stop-opacity="0"
+              />
+            </lineargradient>
+            <lineargradient
+              id="colorNeutral"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+            >
+              <stop
+                offset="5%"
+                stop-color="#64748b"
+                stop-opacity="0.3"
+              />
+              <stop
+                offset="95%"
+                stop-color="#64748b"
+                stop-opacity="0"
+              />
+            </lineargradient>
+            <lineargradient
+              id="colorFrustrated"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+            >
+              <stop
+                offset="5%"
+                stop-color="#ef4444"
+                stop-opacity="0.3"
+              />
+              <stop
+                offset="95%"
+                stop-color="#ef4444"
+                stop-opacity="0"
+              />
+            </lineargradient>
+          </defs>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

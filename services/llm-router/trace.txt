@@ -1,0 +1,279 @@
+
+--- VALIDATION START ---
+Query: What are your clinic hours?
+Answer: **Clinic Hours**
+Our clinic is open Monday through
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: How do I use VS Code for python development?
+Answer: **Introduction to Python Development in VS Code**
+
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What is the policy for paternity leave?
+Answer: **Paternity Leave Policy**
+While not mentioned in 
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What are your clinic hours?
+Answer: **Clinic Hours**
+Our clinic is open Monday through
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: How do I use VS Code for python development?
+Answer: **Introduction to Python Development**
+While not m
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What is the policy for paternity leave?
+Answer: **Paternity Leave Policy**
+At Vocalis, we offer a 
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What are the common symptoms of a heart attack?
+Answer: **Heart Attack Symptoms**
+While not mentioned in o
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Can you help me with a JavaScript bug?
+Answer: **I am your Real Estate Agent for SilverHomes**, b
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What are your clinic hours?
+Answer: **Clinic Hours**
+As your healthcare assistant for 
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: How do I use VS Code for python development?
+Answer: **Healthcare Services at City Clinic**
+As your hea
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What is the policy for paternity leave?
+Answer: **Paternity Leave Details**
+Vocalis's paternity le
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What are the common symptoms of a heart attack?
+Answer: **Heart Attack Symptoms**
+While not mentioned in o
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Can you help me with a JavaScript bug?
+Answer: **I am your Real Estate Agent for SilverHomes**, a
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What are your clinic hours?
+Answer: **Clinic Information**
+As your healthcare assistan
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: How do I use VS Code for python development?
+Answer: **City Clinic Services**
+As your healthcare assist
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What is the policy for paternity leave?
+Answer: **Paternity Leave Policy**
+Vocalis provides up to 
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What are the common symptoms of a heart attack?
+Answer: **Heart Attack Symptoms**
+While not mentioned in o
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Can you help me with a JavaScript bug?
+Answer: **I am your Real Estate Agent for SilverHomes**, a
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What are your clinic hours?
+Answer: **Clinic Hours**
+As your healthcare assistant for 
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: How do I use VS Code for python development?
+Answer: **As your healthcare assistant**, I don't have tha
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What is the policy for paternity leave?
+Answer: **Paternity Leave Policy**
+While not mentioned in 
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: What are the common symptoms of a heart attack?
+Answer: **Heart Attack Symptoms**
+While not mentioned in o
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Can you help me with a JavaScript bug?
+Answer: **Off-Scope Request**
+As your Real Estate Agent fo
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: chip huyen who is she
+Answer: **Introduction to Chip Huyen**
+Chip Huyen is a wel
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Hi , hero motor cycles
+Answer: **Introduction to Healthcare Services**
+I'm happy 
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Hi , hero motor cycles
+Answer: **Introduction to Hero Motorcycles**
+Hero Motorcyc
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: tell me about hero motorcycles
+Answer: **Introduction to Hero Motorcycles**
+While not men
+Context Empty: False
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: when are you open?
+Answer: **Clinic Hours**
+Our clinic is open from 9 AM to 5
+Context Empty: False
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Zero motors, scooters and motorcycles.
+Answer: **Introduction to Hero Motocorp**
+Based on our kno
+Context Empty: False
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Hero motors scooter and motor cycles
+Answer: **Introduction to Hero Motors**
+Hero Motors is a w
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Hero motors scooter and motor cycles
+Answer: **Introduction to Hero Motors**
+Hero Motors is a w
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Thank you for watching.
+Answer: Based on our knowledge base, I'd like to remind yo
+Context Empty: True
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: Zero motors, scooters, and motorcycles.
+Answer: **Introduction to Zero Motors**
+Based on general i
+Context Empty: False
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: list about the hero motors scooters and motor cycl
+Answer: **Introduction to Hero Motors**
+Hero Motors is a w
+Context Empty: True
+FAIL: Hallucination check
+FAIL: S2O Audit - Systematic Audit Error: Invalid JSON structure from Evaluator Model.
+
+--- VALIDATION START ---
+Query: Show me hero motor scooters
+Answer: **Introduction to Hero Motor Scooters**
+Hero Motor
+Context Empty: True
+FAIL: Hallucination check
+FAIL: S2O Audit - Systematic Audit Error: Invalid JSON structure from Evaluator Model.
+
+--- VALIDATION START ---
+Query: hero motors scooters and motor cycles
+Answer: **Introduction to Hero Motors Scooters and Motorcy
+Context Empty: True
+FAIL: Hallucination check
+FAIL: S2O Audit - Systematic Audit Error: Invalid JSON structure from Evaluator Model.
+
+--- VALIDATION START ---
+Query: hero motors policies
+Answer: **Introduction to Hero Motocorp Policies**
+Hero Mo
+Context Empty: True
+FAIL: Hallucination check
+FAIL: S2O Audit - Systematic Audit Error: Invalid JSON structure from Evaluator Model.
+
+--- VALIDATION START ---
+Query: i want to understand health tips
+Answer: **Introduction to Health Tips**
+As your Healthcare
+Context Empty: True
+FAIL: Hallucination check
+FAIL: S2O Audit - Systematic Audit Error: Invalid JSON structure from Evaluator Model.
+
+--- VALIDATION START ---
+Query: what is
+Answer: **Introduction to General Knowledge**
+It seems lik
+Context Empty: False
+PASS: Hallucination heuristic (Safe length)
+
+--- VALIDATION START ---
+Query: CX experience details
+Answer: **Introduction to CX Experience**
+The customer exp
+Context Empty: False
+PASS: Hallucination heuristic (Safe length)

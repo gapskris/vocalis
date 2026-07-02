@@ -1,0 +1,31 @@
+{
+  "title": "Vocalis Health & Cost",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Request Latency (ms)",
+      "targets": [{"expr": "rate(http_server_duration_milliseconds_sum[5m]) / rate(http_server_duration_milliseconds_count[5m])", "legendFormat": "{{http_target}}"}]
+    },
+    {
+      "type": "graph",
+      "title": "Request Throughput",
+      "targets": [{"expr": "rate(http_server_duration_milliseconds_count[5m])", "legendFormat": "{{http_target}}"}]
+    },
+    {
+      "type": "graph",
+      "title": "Error Rate",
+      "targets": [{"expr": "rate(http_server_duration_milliseconds_count{http_status_code=~\"5..\"}[5m])", "legendFormat": "{{http_target}}"}]
+    },
+    {
+      "type": "graph",
+      "title": "Token Usage (total)",
+      "targets": [{"expr": "llm_token_usage", "legendFormat": "{{provider}}"}]
+    }
+  ],
+  "annotations": {
+    "list": [
+      {"type": "alert", "name": "Error Rate High", "expr": "increase(http_server_requests_total{status=~\"5..\"}[5m]) > 5"},
+      {"type": "alert", "name": "Quota Breach", "expr": "llm_token_usage > 100000"}
+    ]
+  }
+}

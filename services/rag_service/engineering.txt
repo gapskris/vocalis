@@ -1,0 +1,1 @@
+This is an engineering specification document. It contains technical details about software architecture and system design. Engineering department only.

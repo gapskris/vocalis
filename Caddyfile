@@ -1,0 +1,39 @@
+{
+    email admin@vocalis.io
+}
+
+# Replace 'localhost' with your actual domain, e.g., 'app.yourcompany.com'
+# Caddy will automatically obtain HTTPS certificates for valid domains.
+http://{$DOMAIN:localhost}, https://{$DOMAIN:localhost} {
+    # Frontend
+    handle / {
+        reverse_proxy admin-console:3000
+    }
+    
+    handle /_next/* {
+        reverse_proxy admin-console:3000
+    }
+    
+    handle /static/* {
+        reverse_proxy admin-console:3000
+    }
+
+    # Backend API
+    handle /api/* {
+        reverse_proxy bff:8000
+    }
+    
+    # Docs
+    handle /docs* {
+        reverse_proxy bff:8000
+    }
+    
+    handle /openapi.json {
+        reverse_proxy bff:8000
+    }
+
+    # Monitoring Dashboard
+    handle_path /monitor* {
+        reverse_proxy grafana:3000
+    }
+}

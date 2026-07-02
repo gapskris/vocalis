@@ -1,0 +1,255 @@
+services:
+  # Caddy: Reverse Proxy & SSL Termination
+  caddy:
+    image: caddy:latest
+    container_name: vocalis-caddy
+    restart: always
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - bff
+      - admin-console
+
+  # BFF: Backend for Frontend
+  bff:
+    build:
+      context: ./services/bff
+      dockerfile: Dockerfile
+    image: vocalis-bff:latest
+    container_name: vocalis-bff
+    restart: always
+    expose:
+      - '8000'
+    environment:
+      - ENV=production
+    env_file:
+      - .env.prod
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+
+  # LLM Router: Unifies configured models
+  llm-router:
+    build:
+      context: ./services/llm-router
+      dockerfile: Dockerfile
+    image: vocalis-llm-router:latest
+    container_name: vocalis-llm-router
+    restart: always
+    expose:
+      - '8005'
+    environment:
+      - ENV=production
+    env_file:
+      - .env.prod
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # RAG Service: Handles embeddings and retrieval
+  rag:
+    build:
+      context: ./services/rag_service
+      dockerfile: Dockerfile
+    image: vocalis-rag:latest
+    container_name: vocalis-rag
+    restart: always
+    expose:
+      - '8000'
+    environment:
+      - ENV=production
+    env_file:
+      - .env.prod
+    depends_on:
+      qdrant:
+        condition: service_started
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+
+  # Admin Console: Next.js App
+  admin-console:
+    build:
+      context: ./apps/admin-console
+      dockerfile: Dockerfile
+    image: vocalis-admin:latest
+    container_name: vocalis-admin
+    restart: always
+    ports:
+      - '3000:3000'
+    expose:
+      - '3000'
+    environment:
+      - NEXT_PUBLIC_API_URL=/api
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  # Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: vocalis-postgres
+    restart: always
+    expose:
+      - '5432'
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-vocalis}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-vocalis}
+      - POSTGRES_DB=${POSTGRES_DB:-vocalis}
+    volumes:
+      - postgres_data_cloud:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U vocalis -d vocalis']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # User Frontend: Next.js App
+  frontend-user:
+    build:
+      context: ./apps/frontend-user
+      dockerfile: Dockerfile
+    image: vocalis-user-app:latest
+    container_name: vocalis-user-app
+    restart: always
+    expose:
+      - '3000'
+    environment:
+      - NEXT_PUBLIC_API_URL=/api
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  # STT: Whisper (Custom ARM-ready version)
+  voice-stt:
+    build:
+      context: ./services/voice-stt
+      dockerfile: Dockerfile
+    image: vocalis-voice-stt:latest
+    container_name: vocalis-voice-stt
+    restart: always
+    expose:
+      - '8000'
+    env_file:
+      - .env.prod
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  # TTS: Piper (Custom ARM-ready version)
+  voice-tts:
+    build:
+      context: ./services/voice-tts
+      dockerfile: Dockerfile
+    image: vocalis-voice-tts:latest
+    container_name: vocalis-voice-tts
+    restart: always
+    expose:
+      - '8000'
+    env_file:
+      - .env.prod
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  # Vector Database
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: vocalis-qdrant
+    restart: always
+    expose:
+      - '6333'
+    volumes:
+      - qdrant_data_cloud:/qdrant/storage
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  # Redis for Semantic Caching
+  redis:
+    image: redis:7-alpine
+    container_name: vocalis-redis
+    restart: always
+    expose:
+      - '6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MONITORING STACK
+  otel-collector:
+    image: otel/opentelemetry-collector:latest
+    container_name: vocalis-otel-collector
+    restart: always
+    command: ['--config=/etc/otel-collector-config.yaml']
+    volumes:
+      - ./monitoring/otel-collector-config.yaml:/etc/otel-collector-config.yaml
+    expose:
+      - '4317'
+      - '4318'
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: vocalis-prometheus
+    restart: always
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    expose:
+      - '9090'
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: vocalis-grafana
+    restart: always
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+    expose:
+      - '3000'
+    depends_on:
+      - prometheus
+      - otel-collector
+
+volumes:
+  postgres_data_cloud:
+  qdrant_data_cloud:
+  caddy_data:
+  caddy_config:
+  prometheus_data:
+  grafana_data:

@@ -1,0 +1,186 @@
+services:
+  # BFF: Backend for Frontend
+  bff:
+    build:
+      context: ./services/bff
+      dockerfile: Dockerfile
+    image: vocalis-bff:latest
+    container_name: vocalis-bff
+    restart: always
+    ports:
+      - '8003:8000'
+    environment:
+      - ENV=production
+      - DATABASE_URL=${DATABASE_URL:-postgresql://vocalis:vocalis@postgres:5432/vocalis}
+      - QDRANT_URL=${QDRANT_URL:-http://qdrant:6333}
+      - LLM_ROUTER_URL=${LLM_ROUTER_URL:-http://llm-router:8005}
+      - RAG_SERVICE_URL=${RAG_SERVICE_URL:-http://rag:8000}
+      - SECRET_KEY=${SECRET_KEY}
+      - RAG_API_KEY=${RAG_API_KEY}
+      - LLM_ROUTER_API_KEY=${LLM_ROUTER_API_KEY}
+      - SENTRY_DSN=${SENTRY_DSN}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+
+  # LLM Router: Unifies configured models
+  llm-router:
+    build:
+      context: ./services/llm-router
+      dockerfile: Dockerfile
+    image: vocalis-llm-router:latest
+    container_name: vocalis-llm-router
+    restart: always
+    ports:
+      - '8005:8005'
+    environment:
+      - ENV=production
+      - LLM_ROUTER_API_KEY=${LLM_ROUTER_API_KEY}
+      - SENTRY_DSN=${SENTRY_DSN}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # RAG Service: Handles embeddings and retrieval
+  rag:
+    build:
+      context: ./services/rag_service # Corrected path based on previous context
+      dockerfile: Dockerfile
+    image: vocalis-rag:latest
+    container_name: vocalis-rag
+    restart: always
+    ports:
+      - '8002:8000'
+    environment:
+      - ENV=production
+      - QDRANT_URL=${QDRANT_URL:-http://qdrant:6333}
+      - QDRANT_COLLECTION=${QDRANT_COLLECTION:-rag_docs}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials.json
+    volumes:
+      # Mount credentials if they exist on host
+      - ./credentials.json:/app/credentials.json:ro
+    depends_on:
+      qdrant:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+
+  # Admin Console: Next.js App
+  admin-console:
+    build:
+      context: ./apps/admin-console
+      dockerfile: Dockerfile
+    image: vocalis-admin:latest
+    container_name: vocalis-admin
+    restart: always
+    ports:
+      - '3000:3000'
+    environment:
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8003}
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  # Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: vocalis-postgres
+    restart: always
+    ports:
+      - '5433:5432'
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-vocalis}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-vocalis}
+      - POSTGRES_DB=${POSTGRES_DB:-vocalis}
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U vocalis -d vocalis']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Vector Database
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: vocalis-qdrant
+    restart: always
+    ports:
+      - '6333:6333'
+    volumes:
+      - qdrant_data_prod:/qdrant/storage
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  # Voice STT: Faster-Whisper transcription
+  voice-stt:
+    build:
+      context: ./services/voice-stt
+      dockerfile: Dockerfile
+    image: vocalis-voice-stt:latest
+    container_name: vocalis-voice-stt
+    restart: always
+    environment:
+      - WHISPER_MODEL=base
+      - WHISPER_DEVICE=cpu
+      - WHISPER_COMPUTE_TYPE=int8
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 1G
+
+  # Voice TTS: Piper speech synthesis
+  voice-tts:
+    build:
+      context: ./services/voice-tts
+      dockerfile: Dockerfile
+    image: vocalis-voice-tts:latest
+    container_name: vocalis-voice-tts
+    restart: always
+    volumes:
+      - voice_tts_models_prod:/app/models
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+
+volumes:
+  postgres_data_prod:
+  qdrant_data_prod:
+  voice_tts_models_prod:

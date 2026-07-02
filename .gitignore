@@ -1,0 +1,142 @@
+# Python
+__pycache__/
+*.pyc
+.vocalis_env/
+.agents/
+Vocalis_cursor_LangChain_antiGravity.code-workspace
+future_features/
+
+# Node.js
+node_modules/
+npm-debug.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build/Artifacts
+dist/
+build/
+*.egg-info/
+*.log
+*.onnx
+*.ort
+.fastembed_cache/
+.next/
+out/
+*.exe
+*.dll
+*.so
+*.dylib
+*.wav
+*.mp3
+*.mp4
+.env.*
+
+# Docker and Images
+docker/
+image/
+
+# Metabase dashboards
+metabase/
+
+# Project Folders
+tmp/
+future_features/
+documents/code_reviews/
+agentic_features/
+Director_Strategy/
+persona_analysis/
+internal_doc/
+future_improvements/
+docs/
+prompts/
+tests/
+scripts/
+convert_to_docx.py
+__archive__/
+executive_audit.md
+director_strategy_guide.md
+kill_port.py
+latency_tester.py
+pip.bat
+pip.ps1
+python.bat
+python.ps1
+pytest.ini
+perf_test.txt
+activate.bat
+activate.ps1
+safetycheck.md
+safety.md
+qa_suite.py
+qs_report_raw.txt
+test_sync_persistence.py
+latency_tester.py
+test_sync_persistence.py
+check_bots.py
+check_db.py
+check_metrics.py
+benchmark_cache.py
+debug_metrics.py
+list_connectors.py
+seed_drive_test.py
+test_invite_feature.py
+test_metrics_fix.py
+test_profile_backend.py
+test_rag_optimization.py
+verify_periodic_sync.py
+verify_llmlingua_pruning.py
+test_ollama_cloud.py
+verify_phase_23_24.py
+tmp_reset_password.py
+ollama_cloud_models.md
+S2O_Guardrail_Behavior_Explanation.md
+voice_pipeline_comparison.md
+tmp_detect_undefined.py
+tmp_detect_undefined.py
+tmp_global_backend_audit.py
+tmp_reset_password.py
+verify_compressor_fix.py
+
+# Runtime Data (DO NOT PUSH)
+chat_sessions/
+*.db
+.env
+
+# Office/Docs
+*.docx
+*.pdf
+*.png
+*.jpg
+
+# Terraform
+*.tfstate
+*.tfstate.backup
+
+# IDEs
+.vscode/
+.idea/
+
+# Misc
+*.swp
+*.swo
+
+# Markdown exclusions
+**/*.md
+*.md
+!/README.md
+
+# Build & Runtime Artifacts
+.coverage
+.vocalis_agentic/
+brain/
+scratch/
+test_token.txt
+latency_results.json
+verification_results.json
+diag_output.txt
+qa_report_raw.txt
+routes_dump.txt
+test_out.txt
+profiling.txt

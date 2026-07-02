@@ -1,0 +1,178 @@
+services:
+  bff:
+    build: ./services/bff
+    container_name: vocalis-bff-agentic
+    ports:
+      - '8103:8000'
+      - '8109:8009' # Prometheus Metrics
+    environment:
+      - ENV=dev
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      - QDRANT_URL=http://qdrant:6333
+      - PROM_PORT=8109
+      - VOICE_STT_URL=http://voice-stt:8000
+      - VOICE_TTS_URL=http://voice-tts:8000
+      - LLM_ROUTER_URL=http://llm-router:8005
+      - SECRET_KEY=${SECRET_KEY:-dev_secret_key_for_local_testing_only}
+    volumes:
+      - ./services/bff:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:8000/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  llm-router:
+    build: ./services/llm-router
+    container_name: vocalis-llm-router-agentic
+    ports:
+      - '8105:8005'
+      - '8110:8010' # Prometheus Metrics
+    environment:
+      - PROM_PORT=8110
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - OLLAMA_API_KEY=${OLLAMA_API_KEY}
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY}
+    volumes:
+      - ./services/llm-router:/app
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:8005/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  rag:
+    build: ./services/rag_service
+    container_name: vocalis-rag-agentic
+    ports:
+      - '8106:8000'
+      - '8111:8011' # Prometheus Metrics
+    environment:
+      - PROM_PORT=8111
+      - QDRANT_URL=http://qdrant:6333
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - OLLAMA_API_KEY=${OLLAMA_API_KEY}
+    depends_on:
+      qdrant:
+        condition: service_started
+    volumes:
+      - ./services/rag_service:/app
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:8000/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  admin-console:
+    build: ./apps/admin-console
+    container_name: vocalis-admin-console-agentic
+    ports:
+      - '3100:3000'
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8103
+    volumes:
+      - ./apps/admin-console:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      bff:
+        condition: service_healthy
+
+  frontend-user:
+    build: ./apps/frontend-user
+    container_name: vocalis-frontend-user-agentic
+    ports:
+      - '3101:3000'
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8103
+    volumes:
+      - ./apps/frontend-user:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      bff:
+        condition: service_healthy
+
+  voice-stt:
+    build: ./services/voice-stt
+    container_name: vocalis-voice-stt-agentic
+    ports:
+      - '8107:8000'
+    environment:
+      - WHISPER_MODEL=${WHISPER_MODEL:-large-v3-turbo}
+      - WHISPER_DEVICE=cuda
+    volumes:
+      - ./services/voice-stt:/app
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  voice-tts:
+    build: ./services/voice-tts
+    container_name: vocalis-voice-tts-agentic
+    ports:
+      - '8108:8000'
+    environment:
+      - TTS_DEVICE=cuda
+    volumes:
+      - ./services/voice-tts:/app
+      - voice_tts_models:/app/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: vocalis-postgres-agentic
+    ports:
+      - '5443:5432'
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: vocalis-qdrant-agentic
+    ports:
+      - '6343:6333'
+      - '6344:6334'
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    container_name: vocalis-redis-agentic
+    ports:
+      - '6389:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  voice_tts_models:
